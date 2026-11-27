@@ -1,0 +1,13 @@
+# Gradient Rivers
+
+*An algorithmic philosophy for the optimizer-viewer in `art/gradient_rivers.html`.*
+
+Every loss surface is a landscape that nobody has ever seen. Optimizers move across it blind, feeling only the slope under their feet, and the shape of the terrain shows up only in their tracks. Gradient Rivers makes those tracks the artwork. A seeded landscape is built from Gaussian wells, a wide bowl, and low-frequency noise. Thousands of walkers are released on it, and each one follows the heavy-ball momentum rule that sits behind SGD with momentum, NAG and Adam. Nothing is drawn by hand. Each line is the record of one update rule meeting one gradient field.
+
+The walkers' memory is the only thing that varies between them. Each one draws its own damping factor β from a distribution centred on the momentum parameter. Walkers with low β trace the steepest descent and fall into the nearest basin. Walkers with high β carry speed through ridges, overshoot, swing, and settle into far basins. The colour follows β, warm for forgetful and cool for persistent, so the picture works as a map of how memory changes where a run ends up. The same field drawn with different momentum spectra gives different paintings. That is the lesson of Huang's snapshot ensembles and of Lucas's AggMo told visually: what you remember decides where you can go.
+
+The terrain is shown as faint contour bands, sampled once and kept beneath the moving lines. The walkers' trails are drawn with low alpha and pile up into density. Paths that many walkers share become bright rivers. Paths that few walkers take stay as thin threads. Basins of attraction appear as places where colour pools. Saddles appear as places where rivers split. The work is finished when the walkers have converged and the river map stops changing.
+
+Each parameter is meant to be one dial of a carefully tuned instrument, built and refined the way an optimization researcher tunes a learning rate. The learning rate sets how far each walker trusts the local slope. The ruggedness sets how much the noise term breaks the clean wells. The well count sets how many competing minima there are. The seed fixes the whole world, so seed 42 always tells the same story and seed 43 tells a new one. The defaults are set so that the first frame already reads as a finished piece: a calm composition that rewards a closer look.
+
+The underlying reference stays quiet. Anyone who has watched loss curves will recognise the shapes. They will see the zig-zag of plain SGD in the warm strokes and the long overshooting arcs of momentum in the cool ones. They will see the trap of a saddle where rivers stall before choosing a side. Someone who has never trained a network sees branching water. Both readings are correct.

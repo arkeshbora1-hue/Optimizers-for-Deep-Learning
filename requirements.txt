@@ -1,0 +1,4 @@
+numpy>=1.24
+matplotlib>=3.7
+tensorflow>=2.16   # brings Keras 3
+pytest>=7          # tests only
